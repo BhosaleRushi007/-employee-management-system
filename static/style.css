@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6fb;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: linear-gradient(to right, #3b5bfd, #5a7bff);
+    color: white;
+}
+
+.navbar nav a {
+    margin: 0 15px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.navbar nav .active {
+    border-bottom: 2px solid white;
+    opacity: 1;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user img {
+    border-radius: 50%;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px;
+}
+
+.card {
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* COLORS */
+.blue { color: #3b5bfd; }
+.green { color: #28c76f; }
+.orange { color: #ff9f43; }
+.red { color: #ea5455; }
+
+/* MIDDLE */
+.middle {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin: 20px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ACTIVITY */
+.activity li {
+    list-style: none;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* EVENTS */
+.events li {
+    list-style: none;
+    padding: 8px 0;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #3b5bfd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+/* CHARTS */
+.charts {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin: 20px;
+}
+
+.chart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}

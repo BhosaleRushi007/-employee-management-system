@@ -1,79 +1,32 @@
-from flask import Blueprint, render_template, request, redirect
-from .models import Employee
-from . import db
+from flask import Blueprint, render_template
+from .models import Employee, Task
 
 main = Blueprint('main', __name__)
 
+@main.route('/')
+def dashboard():
 
-@main.route("/")
-def home():
+    employees = Employee.query.all()
 
-    search = request.args.get("search")
-    page = request.args.get("page", 1, type=int)
+    total_employees = len(employees)
 
-    if search:
-        employees = Employee.query.filter(
-            (Employee.name.contains(search)) |
-            (Employee.department.contains(search)) |
-            (Employee.email.contains(search))
-        ).paginate(page=page, per_page=5)
+    departments = len(set([e.department for e in employees]))
 
-    else:
-        employees = Employee.query.paginate(page=page, per_page=5)
+    on_leave = len([e for e in employees if e.status == "On Leave"])
 
-    return render_template("index.html", employees=employees)
+    pending_tasks = Task.query.filter_by(status="Pending").count()
 
+    active = len([e for e in employees if e.status == "Active"])
+    leave = len([e for e in employees if e.status == "On Leave"])
+    remote = len([e for e in employees if e.status == "Remote"])
 
-@main.route("/add", methods=["POST"])
-def add_employee():
-
-    name = request.form["name"]
-    email = request.form["email"]
-    department = request.form["department"]
-    salary = request.form["salary"]
-
-    new_employee = Employee(
-        name=name,
-        email=email,
-        department=department,
-        salary=float(salary)
+    return render_template(
+        "index.html",
+        total_employees=total_employees,
+        departments=departments,
+        on_leave=on_leave,
+        pending_tasks=pending_tasks,
+        active=active,
+        leave=leave,
+        remote=remote
     )
-
-    db.session.add(new_employee)
-    db.session.commit()
-
-    return redirect("/")
-
-
-@main.route("/edit/<int:id>")
-def edit_employee(id):
-
-    employee = Employee.query.get_or_404(id)
-
-    return render_template("edit.html", employee=employee)
-
-
-@main.route("/update/<int:id>", methods=["POST"])
-def update_employee(id):
-
-    employee = Employee.query.get_or_404(id)
-
-    employee.name = request.form["name"]
-    employee.email = request.form["email"]
-    employee.department = request.form["department"]
-    employee.salary = float(request.form["salary"])
-
-    db.session.commit()
-
-    return redirect("/")
-
-
-@main.route("/delete/<int:id>")
-def delete_employee(id):
-
-    employee = Employee.query.get_or_404(id)
-
-    db.session.delete(employee)
-    db.session.commit()
-
-    return redirect("/") 
